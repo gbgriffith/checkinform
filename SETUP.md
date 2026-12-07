@@ -25,12 +25,12 @@ Send the URL to Claude to add, or do it yourself:
 
 1. In this repository, go to **Settings → Pages**.
 2. Under **Build and deployment**, set Source to **Deploy from a branch**, Branch to **main**, folder **/ (root)**. Click **Save**.
-3. After a minute, the page is live at `https://gbgriffith.github.io/checkinform/`.
+3. After a minute, the page is live at `https://checkin.ozwellfitness.com/`.
 
 ## Step 4: Test it, then use the links
 
-- 2-week card: `https://gbgriffith.github.io/checkinform/?card=2week`
-- 60-day card: `https://gbgriffith.github.io/checkinform/?card=60day`
+- 2-week card: `https://checkin.ozwellfitness.com/?card=2week`
+- 60-day card: `https://checkin.ozwellfitness.com/?card=60day`
 
 Fill out each card once yourself and check that a row appears in the Sheet. Delete your test rows, then put the links behind the buttons in the emails.
 
