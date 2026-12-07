@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ozwell Check-In</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#294359;--soft:#5d6669;--line:#D5E1DD;--tint:#eef7f9;--blue:#294359;--cool:#00ADC9;--red:#EF3755}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Jost','Century Gothic',sans-serif;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button,textarea,input{font:inherit;color:inherit}
+.card{max-width:480px;margin:0 auto;border:1.5px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
+.head{background:var(--blue);color:#fff;padding:26px 24px 28px}
+.head img{height:26px;display:block;margin-bottom:18px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cool)}
+h1{margin:6px 0 8px;font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.head p{margin:0;font-weight:300}
+form{padding:26px 24px 30px;display:flex;flex-direction:column;gap:28px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+legend{font-size:18px;font-weight:600;margin-bottom:10px;padding:0}
+.hint{margin:-4px 0 2px;font-size:14px;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left;cursor:pointer}
+.chips .opt{border-radius:999px;min-height:44px}
+.opt[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.opt.multi[aria-pressed=true]{background:var(--tint);border-color:var(--cool);color:var(--ink)}
+.box{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #747E81;display:grid;place-items:center;font-size:14px}
+.opt.multi[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale .opt{justify-content:center;font-size:18px;min-height:52px;padding:0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+textarea,.txt{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font-size:16px}
+textarea{resize:vertical}
+label.q{font-size:16px;font-weight:600}
+label.q span{font-weight:300;color:var(--soft)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pair>div{display:flex;flex-direction:column;gap:6px}
+.send{height:54px;border:0;border-radius:999px;background:var(--red);color:#fff;font-size:18px;font-weight:600;cursor:pointer}
+.send[disabled]{opacity:.6;cursor:default}
+.err{color:#c4223d;font-size:15px;margin:-14px 0 0;font-weight:500}
+.foot{margin:-12px 0 0;text-align:center;font-size:13px;color:var(--soft)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{padding:40px 24px 44px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.check{width:56px;height:56px;border-radius:999px;background:var(--line);display:grid;place-items:center}
+.done h2{margin:0;font-size:26px;font-weight:800}
+.done p{margin:0;font-weight:300}
+.legal{max-width:480px;margin:18px auto 0;text-align:center;font-size:13px;color:var(--soft)}
+</style>
+</head>
+<body>
+<main class="card" id="card" aria-live="polite"></main>
+<p class="legal">Ozwell · 1077 3rd Ave SW, Carmel, on the Monon · Don't just exercise. Optimize.</p>
+
+<script>
+// Paste the Apps Script web app URL between the quotes (see SETUP.md, step 1).
+const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+const CARDS = {
+  "2week": {
+    eyebrow: "Two weeks in",
+    title: "How are your first two weeks going?",
+    intro: "Three quick questions, about a minute. If anything's making it hard to get in, we'd love to help.",
+    qs: [
+      { id: "feel", type: "one", label: "1. How's it feeling so far?", opts: ["Loving it", "Getting into a groove", "Still figuring it out", "Not sure it's for me yet"] },
+      { id: "blocks", type: "many", label: "2. Is anything getting in the way?", hint: "Pick any that fit.", opts: ["Nothing, I'm good!", "Class times don't fit my schedule", "Not sure which classes to take", "Haven't met many people yet", "Busy stretch at work or home", "Something else"] },
+      { id: "amb", type: "one", label: "3. Want to be paired with an Ozwell Ambassador?", hint: "A fellow member who can show you around, take a class with you or answer your questions.", opts: ["Yes, pair me up!", "I'm already paired", "Not right now"] }
+    ],
+    note: { label: "Anything we can help with?", ph: "A class you're curious about, a time that would work better…" },
+    thanks: ["Got it, thank you!", "We're so glad you're here. Someone from our team will follow up soon, and if something's in the way, we'll help you sort it out."]
+  },
+  "60day": {
+    eyebrow: "Two months in",
+    title: "How's it going so far?",
+    intro: "Three quick questions, under a minute. Your answers help us plan what's next for you.",
+    qs: [
+      { id: "goal", type: "chips", label: "1. What's your main goal right now?", opts: ["Get stronger", "Body composition", "HYROX / endurance", "Recover and move better", "More energy, less stress", "Something else"] },
+      { id: "rating", type: "scale", label: "2. How do you feel about your progress?" },
+      { id: "help", type: "many", label: "3. What would help most over the next couple of months?", hint: "Pick any that fit.", opts: ["Class suggestions for my goal", "Different class times", "Meeting other members", "Help building a recovery routine", "I'm all set for now"] }
+    ],
+    note: { label: "Anything else we should know?", ph: "An injury, a race you signed up for, a schedule change…" },
+    thanks: ["Thanks so much!", "Grace from our Member Experience team will follow up in the next couple of days with a few ideas for what's next."]
+  }
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const which = new URLSearchParams(location.search).get("card") === "60day" ? "60day" : "2week";
+const c = CARDS[which];
+let ans = {}, who = { name: "", email: "" }, err = "", sending = false, sent = false;
+const $ = id => document.getElementById(id);
+
+function head(withIntro) {
+  return `<div class="head"><img src="logo-white.png" alt="Ozwell"><div class="eyebrow">${c.eyebrow}</div><h1>${esc(c.title)}</h1>${withIntro ? `<p>${c.intro}</p>` : ""}</div>`;
+}
+
+function render() {
+  if (sent) {
+    $("card").innerHTML = head(false) + `<div class="done"><div class="check"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>${c.thanks[0]}</h2><p>${c.thanks[1]}</p></div>`;
+    return;
+  }
+  const q = c.qs.map(q => {
+    let body;
+    if (q.type === "scale") {
+      body = `<div class="scale">${[1,2,3,4,5].map(v => `<button type="button" class="opt" data-q="rating" data-v="${v}" aria-pressed="${ans.rating === v}" aria-label="Progress ${v} of 5">${v}</button>`).join("")}</div><div class="ends"><span>Not great</span><span>Loving it</span></div>`;
+    } else {
+      const multi = q.type === "many", cur = ans[q.id] || (multi ? [] : null);
+      body = `<div class="${q.type === "chips" ? "chips" : "opts"}">${q.opts.map((o, i) => {
+        const on = multi ? cur.includes(o) : cur === o;
+        return `<button type="button" class="opt${multi ? " multi" : ""}" data-q="${q.id}" data-i="${i}" aria-pressed="${on}">${multi ? `<span class="box" aria-hidden="true">${on ? "✓" : ""}</span>` : ""}<span>${esc(o)}</span></button>`;
+      }).join("")}</div>`;
+    }
+    return `<fieldset><legend>${q.label}</legend>${q.hint ? `<p class="hint">${q.hint}</p>` : ""}${body}</fieldset>`;
+  }).join("");
+  $("card").innerHTML = head(true) + `<form id="f" novalidate>${q}
+    <div style="display:flex;flex-direction:column;gap:8px"><label class="q" for="note">${c.note.label} <span>(optional)</span></label><textarea id="note" rows="3" maxlength="1000" placeholder="${esc(c.note.ph)}">${esc(ans.note || "")}</textarea></div>
+    <fieldset><legend>So we know who you are</legend><div class="pair">
+      <div><label class="q" for="wname">Your name</label><input id="wname" class="txt" autocomplete="name" maxlength="60" value="${esc(who.name)}"></div>
+      <div><label class="q" for="wemail">Email</label><input id="wemail" class="txt" type="email" autocomplete="email" maxlength="100" value="${esc(who.email)}"></div>
+    </div></fieldset>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" class="send"${sending ? " disabled" : ""}>${sending ? "Sending…" : "Send to Ozwell"}</button>
+    ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ""}
+    <p class="foot">Someone on our team reads every card and will follow up with you.</p>
+  </form>`;
+  const keep = () => { ans.note = $("note").value; who.name = $("wname").value; who.email = $("wemail").value; };
+  $("card").querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    keep();
+    const qid = b.dataset.q, qd = c.qs.find(x => x.id === qid);
+    if (qid === "rating") ans.rating = +b.dataset.v;
+    else {
+      const o = qd.opts[+b.dataset.i];
+      if (qd.type === "many") { const cur = ans[qid] || []; ans[qid] = cur.includes(o) ? cur.filter(x => x !== o) : cur.concat(o); }
+      else ans[qid] = o;
+    }
+    err = ""; render();
+  });
+  $("f").onsubmit = async e => {
+    e.preventDefault();
+    if (sending) return;
+    keep();
+    if (!ans[c.qs[0].id]) { err = "Pick an answer for question 1 first."; render(); return; }
+    if (!who.name.trim() || !/^\S+@\S+\.\S+$/.test(who.email.trim())) { err = "Add your name and a valid email so we can follow up."; render(); return; }
+    if (!SCRIPT_URL.startsWith("https://")) { err = "This card isn't connected yet. Please let the front desk know."; render(); return; }
+    const data = new URLSearchParams({
+      card: which, name: who.name.trim(), email: who.email.trim(),
+      feel: ans.feel || "", blocks: (ans.blocks || []).join(", "), amb: ans.amb || "",
+      goal: ans.goal || "", rating: ans.rating || "", help: (ans.help || []).join(", "),
+      note: (ans.note || "").trim().slice(0, 1000), website: $("website").value
+    });
+    sending = true; err = ""; render();
+    try {
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: data });
+      sent = true;
+    } catch (x) {
+      err = "That didn't go through. Check your connection and try again.";
+    }
+    sending = false; render();
+  };
+}
+render();
+</script>
+</body>
+</html>
