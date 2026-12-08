@@ -87,15 +87,17 @@ const CARDS = {
   },
   "trial": {
     eyebrow: "Your trial week",
-    title: "How was your week at Ozwell?",
-    intro: "Three quick questions, about a minute. We'd love to hear what you tried and what's on your mind.",
+    title: "How was your first week with us?",
+    intro: "You've had a week to explore. Five quick taps, about a minute, so we can help you find what fits.",
     qs: [
       { id: "tfeel", type: "one", label: "1. How was your week?", opts: ["Loved it", "Liked it", "It was okay", "Not quite for me"] },
-      { id: "tried", type: "many", label: "2. What did you get to try?", hint: "Pick any that fit.", opts: ["Group classes", "Reformer", "HYROX", "Hot room", "Recovery (cold plunge, sauna, red light, compression)", "I didn't make it in as much as I wanted"] },
-      { id: "joining", type: "many", label: "3. What's on your mind about joining?", hint: "Pick any that fit.", opts: ["I'm ready to join!", "Which membership fits me best", "Price", "Whether the schedule fits my week", "I'd like to try a few more things first", "Not right now"] }
+      { id: "why", type: "many", label: "2. What brought you to Ozwell?", hint: "Pick any that fit.", opts: ["Getting stronger and fitter", "Finding classes I'll actually stick with", "Recovery and feeling better", "Training for HYROX", "Childcare while I work out", "Trying something new"] },
+      { id: "tried", type: "many", label: "3. What did you get to try?", hint: "Pick any that fit.", opts: ["Group classes", "Reformer", "HYROX", "Hot room", "Recovery (cold plunge, sauna, red light, compression)", "I didn't make it in as much as I wanted"] },
+      { id: "next", type: "one", label: "4. What's next for you?", opts: ["I'm ready to join!", "I'd like help picking a membership", "I want to try a few more classes first", "Not right now"] },
+      { id: "pause", type: "many", label: "5. Anything giving you pause?", hint: "Totally fine to skip.", opts: ["Nothing, I'm in!", "Price", "The commitment", "Class times", "Getting here", "Something else"] }
     ],
-    note: { label: "Anything else you'd like us to know?", ph: "A class you loved, a question about memberships, a time that works best…" },
-    thanks: ["Thanks for spending the week with us!", "Someone from our team will follow up soon to answer your questions and help you find what fits."]
+    note: { label: "Anything else you'd like us to know?", ph: "A class or instructor you loved, a question about memberships, a time that works best…" },
+    thanks: ["Thanks for spending the week with us!", "Someone from our team will reach out soon to answer your questions and help you find the membership that fits."]
   }
 };
 
@@ -162,7 +164,7 @@ function render() {
       card: which, name: who.name.trim(), email: who.email.trim(),
       feel: ans.feel || "", blocks: (ans.blocks || []).join(", "), amb: ans.amb || "",
       goal: ans.goal || "", rating: ans.rating || "", help: (ans.help || []).join(", "),
-      tfeel: ans.tfeel || "", tried: (ans.tried || []).join(", "), joining: (ans.joining || []).join(", "),
+      tfeel: ans.tfeel || "", tried: (ans.tried || []).join(", "), why: (ans.why || []).join(", "), next: ans.next || "", pause: (ans.pause || []).join(", "),
       note: (ans.note || "").trim().slice(0, 1000), website: $("website").value
     });
     sending = true; err = ""; render();

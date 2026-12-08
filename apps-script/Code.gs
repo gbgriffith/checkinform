@@ -5,8 +5,8 @@
 
 var TRIAL_TAB = "Trial Check-Ins";
 var TRIAL_HEADERS = [
-  "Submitted at", "Name", "Email", "How was the week", "What they tried",
-  "Thoughts on joining", "Note", "Follow-up status", "Followed up by", "Follow-up notes"
+  "Submitted at", "Name", "Email", "How was the week", "What brought them in",
+  "What they tried", "What's next", "Anything giving pause", "Note", "Follow-up status", "Followed up by", "Follow-up notes"
 ];
 
 function doPost(e) {
@@ -32,8 +32,10 @@ function doPost(e) {
         clean(p.name),
         clean(p.email),
         clean(p.tfeel),
+        clean(p.why),
         clean(p.tried),
-        clean(p.joining),
+        clean(p.next),
+        clean(p.pause),
         clean(p.note),
         "New",  // Follow-up status
         "",     // Followed up by
