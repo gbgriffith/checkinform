@@ -84,11 +84,24 @@ const CARDS = {
     ],
     note: { label: "Anything else we should know?", ph: "An injury, a race you signed up for, a schedule change…" },
     thanks: ["Thanks so much!", "Grace from our Member Experience team will follow up in the next couple of days with a few ideas for what's next."]
+  },
+  "trial": {
+    eyebrow: "Your trial week",
+    title: "How was your week at Ozwell?",
+    intro: "Three quick questions, about a minute. We'd love to hear what you tried and what's on your mind.",
+    qs: [
+      { id: "tfeel", type: "one", label: "1. How was your week?", opts: ["Loved it", "Liked it", "It was okay", "Not quite for me"] },
+      { id: "tried", type: "many", label: "2. What did you get to try?", hint: "Pick any that fit.", opts: ["Group classes", "Reformer", "HYROX", "Hot room", "Recovery (cold plunge, sauna, red light, compression)", "I didn't make it in as much as I wanted"] },
+      { id: "joining", type: "many", label: "3. What's on your mind about joining?", hint: "Pick any that fit.", opts: ["I'm ready to join!", "Which membership fits me best", "Price", "Whether the schedule fits my week", "I'd like to try a few more things first", "Not right now"] }
+    ],
+    note: { label: "Anything else you'd like us to know?", ph: "A class you loved, a question about memberships, a time that works best…" },
+    thanks: ["Thanks for spending the week with us!", "Someone from our team will follow up soon to answer your questions and help you find what fits."]
   }
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const which = new URLSearchParams(location.search).get("card") === "60day" ? "60day" : "2week";
+const asked = new URLSearchParams(location.search).get("card");
+const which = CARDS[asked] ? asked : "2week";
 const c = CARDS[which];
 let ans = {}, who = { name: "", email: "" }, err = "", sending = false, sent = false;
 const $ = id => document.getElementById(id);
@@ -149,6 +162,7 @@ function render() {
       card: which, name: who.name.trim(), email: who.email.trim(),
       feel: ans.feel || "", blocks: (ans.blocks || []).join(", "), amb: ans.amb || "",
       goal: ans.goal || "", rating: ans.rating || "", help: (ans.help || []).join(", "),
+      tfeel: ans.tfeel || "", tried: (ans.tried || []).join(", "), joining: (ans.joining || []).join(", "),
       note: (ans.note || "").trim().slice(0, 1000), website: $("website").value
     });
     sending = true; err = ""; render();

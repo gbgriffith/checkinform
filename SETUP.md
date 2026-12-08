@@ -31,6 +31,7 @@ Send the URL to Claude to add, or do it yourself:
 
 - 2-week card: `https://checkin.ozwellfitness.com/?card=2week`
 - 60-day card: `https://checkin.ozwellfitness.com/?card=60day`
+- Trial-week card: `https://checkin.ozwellfitness.com/?card=trial` (answers go to the "Trial Check-Ins" tab, created on the first response)
 
 Fill out each card once yourself and check that a row appears in the Sheet. Delete your test rows, then put the links behind the buttons in the emails.
 
